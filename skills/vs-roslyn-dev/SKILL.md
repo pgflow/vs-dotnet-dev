@@ -21,8 +21,8 @@ allowed-tools:
 .NET developers using Visual Studio 2022 (17.13+) or 2026 who want to build,
 debug, and navigate code through Vibe. Requires Visual Studio with the MCP AI
 Server extension installed and running. If you are setting up for the first
-time, run the vs-dotnet-project-setup skill — it configures config.toml and
-tool permissions automatically.
+time, run the `vs-dotnet-dev:vs-dotnet-project-setup` skill — it configures
+config.toml and tool permissions automatically.
 
 ## Scope and Boundaries
 

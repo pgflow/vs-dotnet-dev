@@ -22,7 +22,8 @@ allowed-tools:
 .NET skills from the dotnet/skills repository. Requires basic familiarity
 with .NET project types (Blazor, ASP.NET Core, MAUI, console) and the Vibe
 trusted folder concept. If you are new to Vibe, run the
-vs-dotnet-project-setup skill first — it handles trust setup automatically.
+`vs-dotnet-dev:vs-dotnet-project-setup` skill first — it handles trust setup
+automatically.
 
 ## Scope and Boundaries
 

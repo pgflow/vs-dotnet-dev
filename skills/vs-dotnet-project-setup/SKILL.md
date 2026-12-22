@@ -10,7 +10,7 @@ description: >
 # VS + .NET Project Setup
 
 Orchestrate the full development environment setup for a Visual Studio + .NET
-project. This skill runs four sub-skills in the correct order, with user
+project. This skill runs its sub-skills in the correct order, with user
 confirmation between steps or autonomously.
 
 ## Target Audience
@@ -49,6 +49,21 @@ Before starting, verify:
 
 If any prerequisite is missing, inform the user and stop.
 
+## Dependencies
+
+This skill invokes two kinds of sub-skills:
+
+- **Bundled skills** (shipped in this same package): Steps 1 and 3 use
+  `vs-dotnet-dev:dotnet-skill-manager` and `vs-dotnet-dev:vs-roslyn-dev`.
+- **External skills** (installed individually): Step 2 requires
+  `git-dev-workflow`, Step 4 requires `vibe-docs-organize`, and Step 5
+  (optional) requires `app-task-decomposer` — all installed individually
+  from https://github.com/pgflow/vibe-skill-library (user-level:
+  `~/.vibe/skills/<name>/`).
+
+If any external skill is missing, tell the user which one to install
+(from https://github.com/pgflow/vibe-skill-library) and stop at that step.
+
 ## Execution Mode
 
 At the start, ask the user to choose an execution mode via
@@ -57,7 +72,7 @@ At the start, ask the user to choose an execution mode via
 - **Confirmation mode**: Pause after each step and ask the user before
   proceeding to the next. Recommended for first-time setup or when the user
   wants careful control.
-- **Autonomous mode**: Run all four steps without pausing. The user must
+- **Autonomous mode**: Run all steps without pausing. The user must
   understand that this includes irreversible operations (git init, commits,
   GitHub repository creation, file moves/deletions in docs). Only choose this
   when the user explicitly accepts the risk.
@@ -66,9 +81,9 @@ At the start, ask the user to choose an execution mode via
 
 ### Step 1: Download .NET Skills
 
-Load and execute the `dotnet-skill-manager` skill:
+Load and execute the `vs-dotnet-dev:dotnet-skill-manager` skill:
 
-1. Use the `skill` tool to load `dotnet-skill-manager`.
+1. Use the `skill` tool to load `vs-dotnet-dev:dotnet-skill-manager`.
 2. Follow its workflow: analyze the project, select relevant skills, download
    to `.agents/skills/`, verify frontmatter.
 3. Report downloaded skills.
@@ -80,8 +95,8 @@ In confirmation mode: present the results and ask the user before proceeding.
 Load and execute the `git-dev-workflow` skill:
 
 1. Use the `skill` tool to load `git-dev-workflow`.
-2. Follow its workflow: git init (if needed), git config, initial commit.
-   Ask the user whether to create a GitHub remote or manage locally only.
+2. Follow its workflow. Ask the user whether to create a GitHub remote or
+   manage locally only.
    If the user chooses local-only, skip `gh repo create`. If a local
    repository already exists without a remote, offer to add one.
 3. This step includes irreversible operations — the `git-dev-workflow` skill's
@@ -93,9 +108,9 @@ In confirmation mode: present the results and ask the user before proceeding.
 
 ### Step 3: Configure VS Roslyn MCP Server
 
-Load and execute the `vs-roslyn-dev` skill:
+Load and execute the `vs-dotnet-dev:vs-roslyn-dev` skill:
 
-1. Use the `skill` tool to load `vs-roslyn-dev`.
+1. Use the `skill` tool to load `vs-dotnet-dev:vs-roslyn-dev`.
 2. Follow its setup guidance: verify MCP server is running on port 3010,
    configure `.vibe/config.toml` with connectors (`github_app`, `mdn`,
    `microsoft-learn`) and 41 tool permission blocks if not already present.
@@ -108,9 +123,7 @@ In confirmation mode: present the results and ask the user before proceeding.
 Load and execute the `vibe-docs-organize` skill:
 
 1. Use the `skill` tool to load `vibe-docs-organize`.
-2. Follow its full 8-step workflow: survey, validate, present analysis, get
-   user approval, execute structural changes, create docs content, rewrite
-   root files, verify, report.
+2. Follow its workflow.
 3. This step runs last so that documentation reflects all changes from steps
    1-3 (downloaded skills in AGENTS.md, Git workflow status, MCP config).
 4. Ensure AGENTS.md includes a "Project File Protection" section with
@@ -162,7 +175,7 @@ with the current model.
 
 ### Post-Setup
 
-After all four steps complete:
+After all steps complete:
 
 1. Remind the user to restart Vibe to load the MCP server config and new skills.
 2. Remind the user to run `/reload` if they want to pick up skills without

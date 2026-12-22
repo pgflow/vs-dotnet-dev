@@ -1,0 +1,7 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vs-dotnet-dev",
+  "version": "1.0.0",
+  "description": "Visual Studio + .NET development skills for Mistral Vibe: project setup orchestration, .NET skill management, and VS Roslyn MCP development.",
+  "license": "MIT"
+}
